@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — EDITORS.PanelBuddy |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.EDITORS.PanelBuddy — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — EDITORS.PanelBuddy |
 <!-- /wiki:index -->
