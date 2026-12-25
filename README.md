@@ -1,5 +1,7 @@
 # EDITORS.PanelBuddy — Panel Buddy & 19″ Rack CAD Builder
 
+**Documents:** [Manual](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/MANUAL.md) · [Contracts](Documentation/%F0%9F%A4%9DStandards%20and%20Protocols/CONTRACTS.md) · [Character](Documentation/%F0%9F%8F%9BPhilosophy/CHARACTER.md) · [Ideas](Documentation/%F0%9F%92%A1Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
+
 **Wiki:** [Documentation/README.md](Documentation/README.md) — principles, architecture, delivery.
 
 Design a 19″ rack panel, patchbay or wall plate to the millimetre, from any of 2,174 vendor models: its connectors, its normalling schedule, its scribble-strip labels printed 1:1, its drill blueprint and DXF for the CNC — and see its front and its back.
