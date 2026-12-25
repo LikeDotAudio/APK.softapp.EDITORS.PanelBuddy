@@ -78,3 +78,31 @@ A problem card also publishes a retained record on `APK.audio/System/Problems/{s
 | EIA-310 | rack unit and width geometry |
 | AutoCAD R2000 DXF | fabrication export |
 | ISO 16739-1:2024 (IFC4X3_ADD2) | the `.ifc` twin of the saved model |
+
+## Window messages and hand-over
+
+| Item | Contract | Kept by |
+|---|---|---|
+| Open in CAD | opens `../EDITORS.CAD.Like.audio/dist/index.html#/drawing?host=panel`; waits for `{protocol: "cad.like.audio/host@1", type: "ready"}` from that window at this origin; answers once with `{protocol, type: "floorplan", file}` (the DXF) | [`js/cadLikeAudioBridge.js:73`](../../js/cadLikeAudioBridge.js#L73) |
+| pop-up blocked | the DXF downloads instead | [`js/cadLikeAudioBridge.js:96`](../../js/cadLikeAudioBridge.js#L96) |
+
+## IFC details and file formats
+
+| Item | Contract | Kept by |
+|---|---|---|
+| property sets | `APK_Panel` (FormFactor, Layout, PortsPerRow, HardwareType), `APK_Terminal` (TerminalId, Connector, Group, Normalling, FansOutOf), `APK_AVDevice.RackUnits`, `APK_Part.PartId` | [`js/panelIfc.js:111`](../../js/panelIfc.js#L111) |
+| endpoint text | `DEV / PORT`; it becomes a far device and port joined by `IfcRelConnectsPorts` | [`js/panelIfc.js:87`](../../js/panelIfc.js#L87) |
+| exports | `systemTypeOf`, `protocolsOf`, `connectorWords`, `endpointOf`, `panelToIfc`, `panelFromIfc`, `pairsOf`, `schemaOf` | [`js/panelIfc.js:41`](../../js/panelIfc.js#L41) |
+| DXF | `$ACADVER` `AC1015`; MIME `application/dxf`; the `.ifc` download is `application/x-step` | [`js/cadDxfGenerator.js:123`](../../js/cadDxfGenerator.js#L123) |
+| schedule CSV (paired) | `Channel, Top Label (Output/Source), Top Wire Endpoint, Bottom Label (Input/Destination), Bottom Wire Endpoint, Normalling` | [`js/shared/files.js:45`](../../js/shared/files.js#L45) |
+| schedule CSV (linear) | `Port Number, Connector, Port Label, Destination, Signal Format` | [`js/shared/files.js:71`](../../js/shared/files.js#L71) |
+
+## Audit coverage
+
+Line-by-line audit of the source. Files under `vendor/` and `Documentation/` are not included.
+
+Read: display.json, js/panelIfc.js, js/cadLikeAudioBridge.js, js/shared/files.js, js/vocabulary.js, config/vocabulary.json; the block-writing part of js/panelBuddyApp.js; js/cadDxfGenerator.js header only.
+
+Not read: the rest of js/panelBuddyApp.js and js/cadDxfGenerator.js, js/bimLibrary.js (compared with EDITORS.PowerChain picker: same code), js/cadConnectorSymbols.js, js/cadPanelVisualizer.js, js/panelView.js, js/panelLabels.js, js/panelLabelStock.js, js/patchLabelGeometryEngine.js, js/patchPanelVendorCatalog.js, js/portTables.js, js/shared/{common,hardware,labelMaker,panelEvents,ports}.js, index.html, css/*, config/discovery.json, package.json, scripts/vendor-ifc.mjs, tests/*, README.md.
+
+Rows above that concern the files that were not read were not re-checked.
